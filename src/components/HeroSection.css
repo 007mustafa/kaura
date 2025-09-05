@@ -1,0 +1,140 @@
+.hero-container {
+    position: relative;
+    width: 100%;
+    height: 100vh;
+    overflow: hidden;
+    background: #111827;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  
+    /* Prevent bouncing balls from leaking into Hero */
+    z-index: 1;
+  }
+  
+  /* Push bouncing balls behind hero */
+  .hero-container * {
+    isolation: isolate; /* ensures pseudo-element animations outside won’t overlap */
+  }
+  
+  .video-background {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    z-index: 0;
+  }
+  
+  /* Dark overlay on video */
+  .video-overlay {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.637); /* adjustable darkness */
+    z-index: 1;
+  }
+  
+  /* Main Content */
+  .content-container {
+    position: relative;
+    z-index: 2;
+    max-width: 1200px;
+    width: 100%;
+    padding: 0 40px;
+  }
+  
+  .content-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 40px;
+    align-items: center;
+  }
+  
+  /* Left Side */
+  .description-section {
+    color: #fff;
+  }
+  
+  .subtitle {
+    color: #60a5fa00;
+    font-weight: 600;
+    text-transform: uppercase;
+    font-size: 0.9rem;
+    margin-bottom: 12px;
+  }
+  
+/* ... keep existing styles ... */
+
+.main-title {
+    font-size: 3.5rem;
+    font-weight: bold;
+    margin-bottom: 20px;
+  
+    /* 🔥 Warm orange-brown gradient */
+    background: linear-gradient(135deg, #f97316, #92400e);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+  }
+  
+  /* Removed CTA button styles (optional cleanup) */
+  .main-description {
+    font-size: 1.2rem;
+    color: #e5e7eb;
+    margin-bottom: 20px;
+    line-height: 1.6;
+  }
+  
+  /* Features */
+  .features-list {
+    list-style: none;
+    padding: 0;
+    margin: 0 0 24px 0;
+  }
+  
+  .feature-item {
+    display: flex;
+    align-items: center;
+    margin-bottom: 10px;
+    color: #d1d5db;
+  }
+  
+  .feature-bullet {
+    width: 8px;
+    height: 8px;
+    background: #682f00;
+    border-radius: 50%;
+    margin-right: 12px;
+  }
+  
+  /* Right Side */
+  .image-section {
+    display: flex;
+    justify-content: center;
+  }
+  
+  .main-image {
+    max-width: 100%;
+    max-height: 450px; /* ✅ reduced height */
+    border-radius: 12px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.5);
+    object-fit: contain;
+  }
+  
+  /* Responsive */
+  @media (max-width: 1024px) {
+    .content-grid {
+      grid-template-columns: 1fr;
+      text-align: center;
+    }
+    .main-title {
+      font-size: 2.5rem;
+    }
+    .image-section {
+      margin-top: 20px;
+    }
+  }
+  
